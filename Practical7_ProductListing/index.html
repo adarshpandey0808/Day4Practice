@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 7 - Dynamic Product Listing</title><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:25px 15px}header{text-align:center}
+#products{max-width:1150px;margin:25px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product{background:white;padding:16px;border-radius:12px;box-shadow:0 3px 12px #0001;text-align:center}
+.product img{width:100%;height:170px;object-fit:contain}.price{font-size:20px;color:#15803d;font-weight:bold}
+button{padding:12px 20px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer}
+</style></head><body><header>
+<h1>Dynamic Product Store</h1><p>Products are retrieved from a REST API using jQuery AJAX.</p>
+<button id="loadProducts">Reload Products</button><p id="status">Loading products...</p>
+</header><div id="products"></div>
+<script>
+$(function(){
+ function loadProducts(){
+   $("#status").text("Loading products...");$("#products").empty();
+   $.ajax({
+     url:"https://dummyjson.com/products?limit=12",
+     method:"GET",dataType:"json",
+     success:function(response){
+       $.each(response.products,function(i,product){
+         const $card=$("<article>").addClass("product");
+         $("<img>").attr({src:product.thumbnail,alt:product.title}).appendTo($card);
+         $("<h3>").text(product.title).appendTo($card);
+         $("<p>").addClass("price").text("$"+product.price).appendTo($card);
+         $("<p>").text("Rating: "+product.rating+"/5").appendTo($card);
+         $("<p>").text(product.description).appendTo($card);
+         $("#products").append($card);
+       });
+       $("#status").text("Showing "+response.products.length+" products.");
+     },
+     error:function(){$("#status").text("Unable to load products. Check your internet connection.");}
+   });
+ }
+ $("#loadProducts").click(loadProducts);
+ loadProducts();
+});
+</script></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 4 - DOM Traversing</title><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:35px 15px;text-align:center}
+main{max-width:600px;margin:auto;background:white;padding:28px;border-radius:14px}
+ul{padding:18px;background:#e2e8f0;border-radius:10px}li{list-style:none;padding:14px;margin:8px;background:white;border-radius:7px;cursor:pointer}
+.selected{background:#2563eb;color:white}.parent-highlight{outline:3px solid #eab308;background:#fef9c3}
+.sibling-highlight{background:#bbf7d0;border:2px solid #16a34a}
+button{padding:10px 16px;margin:6px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer}
+</style></head><body><main>
+<h1>DOM Traversing</h1><p>Click a student to highlight its parent and sibling elements.</p>
+<div id="studentGroup"><h2>Student List</h2><ul id="students">
+<li>Rahul</li><li>Priya</li><li>Amit</li><li>Neha</li><li>Rohan</li>
+</ul></div>
+<button id="showParent">Highlight Parent</button><button id="showSiblings">Highlight Siblings</button><button id="clear">Clear</button>
+<p>Yellow = parent &nbsp; Green = siblings &nbsp; Blue = selected item</p>
+</main><script>
+$(function(){
+ let $selected=$();
+ $("#students li").click(function(){
+   $("#students li").removeClass("selected sibling-highlight");
+   $("#students").removeClass("parent-highlight");
+   $selected=$(this).addClass("selected");
+   $selected.parent().addClass("parent-highlight");
+   $selected.siblings().addClass("sibling-highlight");
+ });
+ $("#showParent").click(function(){if($selected.length)$selected.parent().addClass("parent-highlight");});
+ $("#showSiblings").click(function(){if($selected.length)$selected.siblings().addClass("sibling-highlight");});
+ $("#clear").click(function(){$selected=$();$("#students li").removeClass("selected sibling-highlight");$("#students").removeClass("parent-highlight");});
+});
+</script></body></html>

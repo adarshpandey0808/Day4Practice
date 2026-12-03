@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 6 - Student Registration</title><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:30px 15px}main{max-width:520px;margin:auto;background:white;padding:28px;border-radius:14px;box-shadow:0 5px 20px #0001}
+label{display:block;margin-top:14px;font-weight:bold}input{box-sizing:border-box;width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:7px}
+button{width:100%;padding:12px;margin-top:20px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer}
+#error{color:#dc2626}#success{color:#15803d}
+</style></head><body><main>
+<h1>Student Registration</h1>
+<form id="registerForm">
+<label for="name">Full Name</label><input id="name" type="text" placeholder="Enter your name">
+<label for="email">Email Address</label><input id="email" type="text" placeholder="name@example.com">
+<label for="mobile">Mobile Number</label><input id="mobile" type="text" placeholder="10-digit mobile number">
+<button type="submit">Register</button>
+</form><p id="error"></p><p id="success"></p>
+</main><script>
+$(function(){
+ $("#registerForm").submit(function(event){
+   event.preventDefault();
+   const name=$("#name").val().trim(), email=$("#email").val().trim(), mobile=$("#mobile").val().trim();
+   $("#error,#success").text("");
+   const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+   const mobilePattern=/^[0-9]{10}$/;
+   if(name==="")$("#error").text("Please enter your name.");
+   else if(!emailPattern.test(email))$("#error").text("Please enter a valid email address.");
+   else if(!mobilePattern.test(mobile))$("#error").text("Enter a valid 10-digit mobile number.");
+   else{$("#success").text("Registration successful! Welcome, "+name+".");this.reset();}
+ });
+});
+</script></body></html>

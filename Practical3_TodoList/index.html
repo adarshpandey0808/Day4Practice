@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 3 - jQuery To-Do List</title><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body{font-family:Arial;background:#0B1120;padding:35px 15px}main{max-width:560px;margin:auto;background:#162032;padding:28px;border-radius:14px;box-shadow:0 5px 20px #0001}
+.entry{display:flex;gap:8px}input{flex:1;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:7px}
+button{padding:11px 16px;border:0;border-radius:7px;background:#F1F5F9;color:#6366F1;cursor:pointer}
+ul{padding:0}li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;margin-top:10px;background:#f1f5f9;border-radius:7px}
+.delete{background:#dc2626}#message{color:#dc2626}
+</style></head><body><main>
+<h1>My To-Do List</h1><p>Add tasks and remove them when completed.</p>
+<div class="entry"><input id="taskInput" type="text" placeholder="Enter a task"><button id="addTask">Add Task</button></div>
+<p id="message"></p><ul id="taskList"></ul>
+</main><script>
+$(function(){
+ $("#addTask").click(function(){
+   const task=$("#taskInput").val().trim();
+   if(!task){$("#message").text("Please enter a task.");return;}
+   const $item=$("<li>");
+   $("<span>").text(task).appendTo($item);
+   $("<button>").addClass("delete").text("Delete").appendTo($item);
+   $("#taskList").append($item);
+   $("#taskInput").val("");$("#message").text("");
+ });
+ $("#taskInput").keyup(function(e){if(e.key==="Enter")$("#addTask").click();});
+ $("#taskList").on("click",".delete",function(){
+   $(this).closest("li").fadeOut(250,function(){$(this).remove();});
+ });
+});
+</script></body></html>

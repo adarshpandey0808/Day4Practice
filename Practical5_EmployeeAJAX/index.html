@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 5 - Employee AJAX</title><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:30px 15px}main{max-width:850px;margin:auto;background:white;padding:25px;border-radius:14px}
+button{padding:12px 20px;background:#2563eb;color:white;border:0;border-radius:7px;cursor:pointer}
+#employees{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.card{padding:17px;background:#f1f5f9;border-radius:9px}.card h3{color:#1d4ed8}
+</style></head><body><main>
+<h1>Employee Directory</h1><p>Fetch sample employee records from a REST API using jQuery AJAX.</p>
+<button id="loadEmployees">Load Employees</button><p id="status"></p><div id="employees"></div>
+</main><script>
+$(function(){
+ $("#loadEmployees").click(function(){
+   $("#status").text("Loading employee records...");$("#employees").empty();
+   $.getJSON("https://jsonplaceholder.typicode.com/users")
+    .done(function(data){
+      $.each(data,function(i,employee){
+        const $card=$("<article>").addClass("card");
+        $("<h3>").text(employee.name).appendTo($card);
+        $("<p>").text("Email: "+employee.email).appendTo($card);
+        $("<p>").text("Phone: "+employee.phone).appendTo($card);
+        $("<p>").text("Company: "+employee.company.name).appendTo($card);
+        $("<p>").text("City: "+employee.address.city).appendTo($card);
+        $("#employees").append($card);
+      });
+      $("#status").text("Loaded "+data.length+" employee records successfully.");
+    })
+    .fail(function(){$("#status").text("Could not load employee data. Check your internet connection and try again.");});
+ });
+});
+</script></body></html>
